@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjelasan Proses Analisis Sentimen</title>
+    <link rel="stylesheet" href="penjelasan.css">
+</head>
+<body>
+
+    <!-- Navbar/Header Navigasi -->
+    <header>
+        <div class="header-content">
+            <div class="header-title">
+                <!-- SVG Icon -->
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0h3m-3 0h3m-3 0h3m3 0v-6a2 2 0 012-2h2a2 2 0 012 2v6a2 2 0 01-2 2h-2a2 2 0 01-2-2zm0 0h3m-3 0h3m-3 0h3"></path></svg>
+                Sentiment Analyzer
+            </div>
+            <nav>
+                <a href="dashboard.html">Dashboard Analisis</a>
+                <a href="penjelasan.html"> Proses Analisis Ai</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Halaman Utama: Penjelasan Proses Analisis Sentimen -->
+    <section>
+        <div class="main-card">
+            <h2>
+                Memahami Proses Analisis Sentimen 
+                <span style="display: block; font-size: 1.5rem; font-weight: 400; color: #6b7280;"></span>
+            </h2>
+            <p class="subtitle">
+                Membedah tahapan alur kerja AI: dari kalimat mentah hingga klasifikasi emosi.
+            </p>
+
+            <!-- Langkah 1: Pengumpulan Data dan Pra-pemrosesan -->
+            <div class="step-card step-1">
+                <h3 style="color: var(--color-medium-blue);">
+                    <span class="step-number" style="color: var(--color-dark-blue);">1.</span> Pengumpulan & Pra-pemrosesan Data
+                </h3>
+                <p style="color: #374151; line-height: 1.6;">
+                    Tahap awal adalah mempersiapkan data teks. Ini meliputi:
+                    <ul>
+                        <li>**Tokenisasi:** Memecah dokumen besar menjadi unit terkecil (kalimat atau kata).</li>
+                        <li>**Case Folding:** Mengubah semua teks menjadi huruf kecil untuk standarisasi.</li>
+                        <li>**Filtering:** Menghapus karakter, tanda baca, atau *stop-word* (kata-kata umum seperti "dan", "yang") yang tidak relevan dengan sentimen.</li>
+                    </ul>
+                </p>
+                <code class="code-block">Input: "Pelayanan Sangat Bagus!" &rarr; Output: ["pelayanan", "sangat", "bagus"]</code>
+            </div>
+            
+            <!-- Langkah 2: Klasifikasi Model dan Penetapan Skor -->
+            <div class="step-card step-2">
+                <h3>
+                    <span class="step-number">2.</span> Klasifikasi Model & Penetapan Sentimen
+                </h3>
+                <p style="color: #374151; line-height: 1.6;">
+                    Data yang sudah bersih kemudian diumpankan ke model analisis sentimen. Model memberikan skor sentimen dan menentukan kategori:
+                    <ul>
+                        <li>**Ekstraksi Fitur:** Kata-kata diubah menjadi vektor numerik yang dapat dipahami oleh model.</li>
+                        <li>**Pemberian Skor:** Model memberikan skor sentimen pada setiap kalimat.</li>
+                        <li>**Klasifikasi Akhir:** Skor total dibandingkan dengan batas ambang (threshold) untuk menentukan kategori:</li>
+                    </ul>
+                </p>
+                <div class="info-block">
+                    <span class="text-positive">Sentimen Positif:</span> Skor total &gt; Ambang Atas (Contoh: "Sangat direkomendasikan.")
+                    <br>
+                    <span class="text-negative">Sentimen Negatif:</span> Skor total &lt; Ambang Bawah (Contoh: "Produk ini mengecewakan.")
+                    <br>
+                    <span class="text-neutral">Sentimen Netral:</span> Skor berada di tengah. (Contoh: "Dia tiba pukul 9 pagi.")
+                </div>
+            </div>
+            
+            <!-- Langkah 3: Visualisasi dan Interpretasi -->
+            <div class="step-card step-3">
+                <h3>
+                    <span class="step-number">3.</span> Visualisasi Data Hasil 
+                    <span style="display: block; font-size: 1.5rem; font-weight: 400; color: #991b1b;">[Image of bar chart and pie chart]</span>
+                </h3>
+                <p style="color: #374151; line-height: 1.6;">
+                    Hasil klasifikasi dari semua kalimat dihitung dan disajikan dalam format visual yang mudah diinterpretasikan di halaman *Dashboard*:
+                    <ul>
+                        <li>**Diagram Lingkaran (Pie Chart):** Menunjukkan **proporsi** distribusi sentimen.</li>
+                        <li>**Diagram Batang (Bar Chart):** Menunjukkan **jumlah absolut** (count) dari setiap kategori, memudahkan perbandingan langsung.</li>
+                    </ul>
+                    Langkah ini mengubah angka mentah menjadi wawasan yang actionable.
+                </p>
+            </div>
+
+            <div class="summary-box">
+                <p>
+                    Sistem ini adalah kombinasi dari linguistik komputasional, statistik, dan visualisasi data, untuk memberikan pemahaman mendalam tentang konten dokumen Anda.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Proyek Analisis Sentimen AI. Dibuat dengan semangat data.</p>
+        </div>
+    </footer>
+</body>
+</html>

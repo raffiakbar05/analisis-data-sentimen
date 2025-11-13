@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analisis Sentimen Dokumen</title>
+    <!-- Memuat Chart.js untuk visualisasi data -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+    
+</head>
+<body id="body">
+
+    <!-- Navbar/Header Navigasi -->
+    <header>
+        <div class="header-content">
+            <div class="header-title">
+                <!-- SVG Icon -->
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0h3m-3 0h3m-3 0h3m3 0v-6a2 2 0 012-2h2a2 2 0 012 2v6a2 2 0 01-2 2h-2a2 2 0 01-2-2zm0 0h3m-3 0h3m-3 0h3"></path></svg>
+                Dashboard Analisis Sentimen
+            </div>
+             <nav>
+                <a href="dashboard.html">Dashboard Analisis</a>
+                <a href="penjelasan.html"> Proses Analisis Ai</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Halaman Utama: Upload dan Hasil -->
+    <main>
+        <div class="dashboard-grid">
+            
+            <!-- Card Upload dengan Konten Lengkap -->
+            <div class="card upload-main-card">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="hero-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="hero-title">Analisis Sentimen AI</h1>
+                    <p class="hero-subtitle">Transformasikan teks menjadi wawasan mendalam dengan teknologi AI terdepan</p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3>Analisis Cepat</h3>
+                        <p>Proses ribuan kalimat dalam hitungan detik</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3>Visualisasi Interaktif</h3>
+                        <p>Grafik dan chart yang mudah dipahami</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3>Multi Format</h3>
+                        <p>Mendukung TXT, CSV, JSON, dan Excel</p>
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <h2>Mulai Analisis Dokumen Anda</h2>
+                    <p class="upload-description">Unggah file teks Anda dan dapatkan analisis sentimen komprehensif dalam hitungan detik</p>
+                    
+                    <form id="upload-form" class="upload-area">
+                        <div class="file-drop-area">
+                            <svg stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m-4-4l-4 4m-4-4l-4 4m8-4l4 4m-4-4l-4 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="upload-content">
+                                <label for="file-upload" class="file-drop-label">
+                                    <span>Klik untuk memilih file</span>
+                                    <input id="file-upload" name="file-upload" type="file" accept=".txt,.csv,.json,.xlsx">
+                                </label>
+                                <p>atau seret dan lepas file di sini</p>
+                                <p class="file-info">Format: TXT, CSV, JSON, XLSX • Maksimal 10MB</p>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" id="analyze-button" class="btn-analyze">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            Mulai Analisis Sentimen
+                        </button>
+                        <p id="file-status" class="status-info">Siap untuk menganalisis dokumen Anda</p>
+                    </form>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h4>💡 Tips Penggunaan</h4>
+                        <ul>
+                            <li>Pastikan file berisi teks dalam Bahasa Indonesia</li>
+                            <li>Semakin banyak data, semakin akurat hasilnya</li>
+                            <li>Format CSV: satu kalimat per baris</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h4>📊 Hasil Analisis</h4>
+                        <ul>
+                            <li>Klasifikasi: Positif, Negatif, Netral</li>
+                            <li>Visualisasi dengan pie chart & bar chart</li>
+                            <li>Detail per kalimat dengan skor sentimen</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kolom Kanan: Hasil Analisis (Awalnya tersembunyi) -->
+            <div id="results-panel" class="card" style="display: none;">
+                <div class="results-header">
+                    <h2>Hasil Analisis Sentimen</h2>
+                    <span id="total-sentences"></span>
+                </div>
+
+                <!-- Chart Grid -->
+                <div class="chart-grid">
+                    
+                    <!-- Diagram Lingkaran (Pie Chart) -->
+                    <div class="chart-container">
+                        <h3>Distribusi Sentimen</h3>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+
+                    <!-- Diagram Batang (Bar Chart) -->
+                    <div class="chart-container">
+                        <h3>Perbandingan Kategori</h3>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Statistik -->
+                <div style="margin-top: 2rem;">
+                    <h3 style="font-size: 1.5rem; font-weight: 600; color: var(--color-text-dark); margin-bottom: 1rem;">Ringkasan Statistik</h3>
+                    <div class="stats-grid">
+                        
+                        <!-- Kartu Positif -->
+                        <div class="stat-card positive-card">
+                            <p class="stat-count" id="count-positive">0</p>
+                            <p class="stat-label">Positif</p>
+                            <p class="stat-percent text-positive" id="percent-positive">(0%)</p>
+                        </div>
+                        
+                        <!-- Kartu Negatif -->
+                        <div class="stat-card negative-card">
+                            <p class="stat-count" id="count-negative">0</p>
+                            <p class="stat-label">Negatif</p>
+                            <p class="stat-percent text-negative" id="percent-negative">(0%)</p>
+                        </div>
+
+                        <!-- Kartu Netral -->
+                        <div class="stat-card neutral-card">
+                            <p class="stat-count" id="count-neutral">0</p>
+                            <p class="stat-label">Netral</p>
+                            <p class="stat-percent text-neutral" id="percent-neutral">(0%)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Detail Kalimat -->
+                <div class="detail-list-container">
+                    <h4>5 Kalimat Paling Menarik (Simulasi)</h4>
+                    <ul id="sentence-list">
+                        <!-- Detail kalimat akan diisi di sini oleh JS -->
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Proyek Analisis Sentimen AI. Dibuat dengan semangat data.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variabel global untuk menyimpan objek Chart.js
+        let pieChart, barChart;
+
+        // Data Sentimen Contoh (Simulasi)
+        const sampleSentimentData = {
+            total: 1200,
+            positive: 550, 
+            negative: 300,  
+            neutral: 350,   
+            details: [
+                { text: "Produk ini sungguh revolusioner dan sangat membantu!", sentiment: "Positif" },
+                { text: "Layanan pelanggan sangat lambat dan tidak responsif.", sentiment: "Negatif" },
+                { text: "Laporan tersebut dirilis pada kuartal ketiga.", sentiment: "Netral" },
+                { text: "Saya sangat puas dengan hasil implementasi tim Anda.", sentiment: "Positif" },
+                { text: "Banyak bug ditemukan pada versi terbaru, ini mengecewakan.", sentiment: "Negatif" }
+            ]
+        };
+
+        // --- Fungsi Render Grafik dan UI ---
+        function renderCharts(data) {
+            const labels = ['Positif', 'Negatif', 'Netral'];
+            const counts = [data.positive, data.negative, data.neutral];
+            // Menggunakan warna semantik untuk chart agar interpretasi data lebih jelas
+            const backgroundColors = ['#10B981', '#EF4444', '#F59E0B']; 
+
+            // Update statistik ringkasan
+            const total = data.total;
+            document.getElementById('total-sentences').textContent = `${total.toLocaleString()} Kalimat Diolah`;
+            
+            const calculatePercent = (count) => ((count / total) * 100).toFixed(1);
+
+            document.getElementById('count-positive').textContent = data.positive.toLocaleString();
+            document.getElementById('percent-positive').textContent = `(${calculatePercent(data.positive)}%)`;
+            
+            document.getElementById('count-negative').textContent = data.negative.toLocaleString();
+            document.getElementById('percent-negative').textContent = `(${calculatePercent(data.negative)}%)`;
+
+            document.getElementById('count-neutral').textContent = data.neutral.toLocaleString();
+            document.getElementById('percent-neutral').textContent = `(${calculatePercent(data.neutral)}%)`;
+
+            // Update detail kalimat simulasi
+            const sentenceList = document.getElementById('sentence-list');
+            sentenceList.innerHTML = ''; // Bersihkan list
+            data.details.forEach(item => {
+                const colorClass = item.sentiment === 'Positif' ? 'text-positive' :
+                                   item.sentiment === 'Negatif' ? 'text-negative' : 'text-neutral';
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <span class="sentiment-tag ${colorClass}">${item.sentiment}</span>
+                    <span class="sentiment-text">${item.text}</span>
+                `;
+                sentenceList.appendChild(listItem);
+            });
+
+            // Destroy chart yang sudah ada sebelum membuat yang baru
+            if (pieChart) pieChart.destroy();
+            if (barChart) barChart.destroy();
+
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { family: 'Inter', size: 13 }
+                        }
+                    },
+                    tooltip: {
+                        titleFont: { family: 'Inter' },
+                        bodyFont: { family: 'Inter' }
+                    }
+                }
+            };
+
+
+            // 1. Diagram Lingkaran (Pie Chart)
+            const ctxPie = document.getElementById('pieChart').getContext('2d');
+            pieChart = new Chart(ctxPie, {
+                type: 'doughnut', 
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: counts,
+                        backgroundColor: backgroundColors,
+                        hoverOffset: 8,
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: commonOptions
+            });
+
+            // 2. Diagram Batang (Bar Chart)
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+            barChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Jumlah Kalimat',
+                        data: counts,
+                        backgroundColor: backgroundColors.map(color => color + 'cc'), 
+                        borderColor: backgroundColors,
+                        borderWidth: 1.5,
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#e5e7eb' },
+                            ticks: { font: { family: 'Inter' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter' } }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('results-panel').style.display = 'block';
+            document.querySelector('.dashboard-grid').classList.add('has-results');
+        }
+
+        // --- Event Listener untuk Unggah File (Simulasi) ---
+        document.getElementById('upload-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('file-upload');
+            const fileStatus = document.getElementById('file-status');
+            const analyzeButton = document.getElementById('analyze-button');
+
+            if (fileInput.files.length === 0) {
+                fileStatus.textContent = "⚠️ Mohon pilih file terlebih dahulu.";
+                fileStatus.className = 'status-error';
+                return;
+            }
+
+            // SIMULASI PROSES ANALISIS
+            
+            analyzeButton.disabled = true;
+            analyzeButton.innerHTML = `<svg class="spinner" style="margin-right:0.5rem;" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none" opacity="0.25"></circle><path fill="white" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Menganalisis...`;
+            fileStatus.textContent = `File '${fileInput.files[0].name}' sedang diproses...`;
+            fileStatus.className = 'status-processing';
+            
+            // Timeout untuk simulasi loading (4 detik)
+            setTimeout(() => {
+                // Tampilkan hasil dan render chart
+                renderCharts(sampleSentimentData);
+
+                // Reset tombol dan status
+                analyzeButton.disabled = false;
+                analyzeButton.innerHTML = `Mulai Analisis`;
+                fileStatus.textContent = `✅ Analisis file '${fileInput.files[0].name}' selesai!`;
+                fileStatus.className = 'status-success';
+
+                // Scroll ke panel hasil
+                document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+
+            }, 4000); 
+        });
+
+        // --- Initialization ---
+        window.onload = function() {
+            // Tampilkan nama file yang dipilih
+            document.getElementById('file-upload').addEventListener('change', function() {
+                const fileName = this.files.length > 0 ? this.files[0].name : "Tidak ada file terpilih";
+                document.getElementById('file-status').textContent = fileName === "Tidak ada file terpilih" ? "Siap untuk menganalisis dokumen Anda" : `File terpilih: ${fileName}`;
+                document.getElementById('file-status').className = 'status-info';
+            });
+        };
+
+    </script>
+</body>
+</html>
